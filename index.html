@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Abandoned Exploring 90s</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="vhs-bar">
+      <span><i class="rec-dot"></i> REC • 1994</span>
+      <span id="hud-level">LVL 001/100</span>
+      <span id="hud-save">SAVED</span>
+    </header>
+
+    <main id="stage-wrap">
+      <canvas id="game-canvas" width="320" height="240"></canvas>
+      <div id="banner" class="banner">TAPE LOADED — WALK TO THE EXIT DOOR</div>
+    </main>
+
+    <footer id="controls">
+      <div class="dpad">
+        <button data-dir="up" aria-label="Up">▲</button>
+        <div class="dpad-mid">
+          <button data-dir="left" aria-label="Left">◄</button>
+          <button data-dir="right" aria-label="Right">►</button>
+        </div>
+        <button data-dir="down" aria-label="Down">▼</button>
+      </div>
+      <div class="actions">
+        <button id="btn-hide" class="act-btn">HIDE</button>
+        <button id="btn-mask" class="act-btn">MASK</button>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>
