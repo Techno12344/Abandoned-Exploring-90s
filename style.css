@@ -130,4 +130,56 @@ html, body, #app {
   width: 74px;
   height: 44px;
   font-size: 12px;
+}/* === 1994 VHS / CREEPY HORROR ATMOSPHERE === */
+body {
+  background: #050507 !important;
+  overflow: hidden;
 }
+
+/* Deep darkness vignette around the room */
+#game-canvas {
+  filter: contrast(1.18) brightness(0.82) saturate(0.75);
+  box-shadow:
+    inset 0 0 90px rgba(0, 0, 0, 0.95),
+    0 0 40px rgba(0, 0, 0, 0.9),
+    0 0 12px rgba(40, 10, 10, 0.35);
+  animation: vhs-flicker 7s infinite;
+}
+
+/* Subtle CRT scanlines + dusty vignette overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.28) 0px,
+      rgba(0, 0, 0, 0.28) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at center,
+      transparent 40%,
+      rgba(0, 0, 0, 0.65) 85%,
+      rgba(0, 0, 0, 0.95) 100%
+    );
+}
+
+/* Occasional unstable fluorescent light flicker */
+@keyframes vhs-flicker {
+  0%, 92%, 96%, 100% { filter: contrast(1.18) brightness(0.82) saturate(0.75); }
+  93% { filter: contrast(1.35) brightness(0.45) saturate(0.4); }
+  94% { filter: contrast(1.1) brightness(0.95) saturate(0.85); }
+  95% { filter: contrast(1.4) brightness(0.38) saturate(0.3); }
+}
+
+/* Make the REC dot actually pulse red like a real camcorder */
+#hud-bar, .hud, header {
+  text-shadow: 0 0 6px rgba(255, 60, 60, 0.45);
+  letter-spacing: 1px
+    
+  }
